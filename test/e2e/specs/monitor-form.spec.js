@@ -21,6 +21,23 @@ test.describe("Monitor Form", () => {
         await restoreSqliteSnapshot(page);
     });
 
+    test("WebSocket OAuth resource persists after saving", async ({ page }) => {
+        await page.goto("./add");
+        await login(page);
+        await selectMonitorType(page, "websocket-upgrade");
+        await page.getByTestId("friendly-name-input").fill("WebSocket OAuth resource");
+        await page.getByTestId("url-input").fill("ws://127.0.0.1:1/");
+        await page.locator("#ws-auth-method").selectOption("oauth2-cc");
+        await page.getByLabel("OAuth Token URL").fill("http://127.0.0.1:1/token");
+        await page.getByLabel("Client ID").fill("test-client");
+        await page.getByPlaceholder("Client Secret").fill("test-secret");
+        const resource = "https://api.example.test/";
+        await page.getByLabel("OAuth Resources").fill(resource);
+        await page.getByTestId("save-button").click();
+        await page.getByRole("link", { name: "Edit", exact: true }).click();
+        await expect(page.getByLabel("OAuth Resources")).toHaveValue(resource);
+    });
+
     test("condition ui", async ({ page }, testInfo) => {
         await page.goto("./add");
         await login(page);

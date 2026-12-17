@@ -52,6 +52,7 @@ export async function getOidcTokenClientCredentials(
     clientSecret: string,
     scope: string,
     audience: string,
+    resources: string,
     authMethod: string = "client_secret_basic"
 ): Promise<TokenSet> {
     const oauthProvider = new oidc.Issuer({ token_endpoint: tokenEndpoint });
@@ -72,6 +73,10 @@ export async function getOidcTokenClientCredentials(
 
     if (audience) {
         grantParams.audience = audience;
+    }
+
+    if (resources) {
+        grantParams.resource = resources;
     }
     return await client.grant(grantParams);
 }

@@ -522,6 +522,7 @@ class GlobalpingMonitorType extends MonitorType {
                     monitor.oauth_client_secret,
                     monitor.oauth_scopes,
                     monitor.oauth_audience,
+                    monitor.getConfigValue("oauthResources"),
                     monitor.oauth_auth_method
                 );
                 log.debug(

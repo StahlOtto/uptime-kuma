@@ -66,12 +66,13 @@ describe("Monitor.setConfigValue()", () => {
 });
 
 describe("Monitor.applyClientConfig()", () => {
-    test("writes a known key one at a time", () => {
+    test("stores client-writable monitor settings", () => {
         const monitor = createMonitor({});
 
-        monitor.applyClientConfig({ systemServiceName: "nginx" });
+        const config = { systemServiceName: "nginx", oauthResources: "https://api.example.test/" };
+        monitor.applyClientConfig(config);
 
-        assert.deepStrictEqual(monitor.getConfig(), { systemServiceName: "nginx" });
+        assert.deepStrictEqual(monitor.getConfig(), config);
     });
 
     test("keeps stored keys the client did not send", () => {

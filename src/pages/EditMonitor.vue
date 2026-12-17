@@ -2410,6 +2410,18 @@
                                                 :placeholder="$t('Optional: The audience to request the JWT for')"
                                             />
                                         </div>
+                                        <div class="my-3">
+                                            <label for="ws-oauth-resources" class="form-label">
+                                                {{ $t("OAuth Resources") }}
+                                            </label>
+                                            <input
+                                                id="ws-oauth-resources"
+                                                v-model="monitor.config.oauthResources"
+                                                type="text"
+                                                class="form-control"
+                                                :placeholder="$t('Optional: Resource URIs to request a token for')"
+                                            />
+                                        </div>
                                     </template>
                                 </template>
 
@@ -2812,6 +2824,18 @@
                                                     type="text"
                                                     class="form-control"
                                                     :placeholder="$t('Optional: The audience to request the JWT for')"
+                                                />
+                                            </div>
+                                            <div class="my-3">
+                                                <label for="oauth_resources" class="form-label">
+                                                    {{ $t("OAuth Resources") }}
+                                                </label>
+                                                <input
+                                                    id="oauth_resources"
+                                                    v-model="monitor.config.oauthResources"
+                                                    type="text"
+                                                    class="form-control"
+                                                    :placeholder="$t('Optional: Resource URIs to request a token for')"
                                                 />
                                             </div>
                                         </template>

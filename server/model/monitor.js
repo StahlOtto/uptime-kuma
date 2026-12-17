@@ -2226,6 +2226,7 @@ class Monitor extends BeanModel {
             this.oauth_client_secret,
             this.oauth_scopes,
             this.oauth_audience,
+            this.getConfigValue("oauthResources"),
             this.oauth_auth_method
         );
         if (this.oauthAccessToken?.expires_at) {
